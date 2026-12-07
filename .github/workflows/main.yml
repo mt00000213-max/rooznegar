@@ -13,9 +13,37 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Organize Android Project Structure
+        run: |
+          mkdir -p app/src/main/res/values app/src/main/res/drawable app/src/main/res/mipmap-anydpi-v26 app/src/main/res/font
+          mkdir -p app/src/main/java/com/rooznegar/app/calendar app/src/main/java/com/rooznegar/app/model app/src/main/java/com/rooznegar/app/data
+          mkdir -p app/src/main/java/com/rooznegar/app/notifications app/src/main/java/com/rooznegar/app/ui/theme
+          mkdir -p app/src/main/java/com/rooznegar/app/ui/components app/src/main/java/com/rooznegar/app/ui/screens
+          [ -f "build.gradle (1).kts" ] && mv "build.gradle (1).kts" app/build.gradle.kts
+          [ -f "proguard-rules.pro" ] && mv proguard-rules.pro app/
+          [ -f "AndroidManifest.xml" ] && mv AndroidManifest.xml app/src/main/
+          [ -f "strings.xml" ] && mv strings.xml app/src/main/res/values/
+          [ -f "themes.xml" ] && mv themes.xml app/src/main/res/values/
+          [ -f "ic_launcher.xml" ] && mv ic_launcher.xml app/src/main/res/mipmap-anydpi-v26/
+          [ -f "ic_launcher_background.xml" ] && mv ic_launcher_background.xml app/src/main/res/drawable/
+          [ -f "ic_launcher_foreground.xml" ] && mv ic_launcher_foreground.xml app/src/main/res/drawable/
+          [ -f "MainActivity.kt" ] && mv MainActivity.kt app/src/main/java/com/rooznegar/app/
+          [ -f "TripleCalendar.kt" ] && mv TripleCalendar.kt app/src/main/java/com/rooznegar/app/calendar/
+          [ -f "TaskModels.kt" ] && mv TaskModels.kt app/src/main/java/com/rooznegar/app/model/
+          [ -f "TaskRepository.kt" ] && mv TaskRepository.kt app/src/main/java/com/rooznegar/app/data/
+          [ -f "NotificationScheduler.kt" ] && mv NotificationScheduler.kt app/src/main/java/com/rooznegar/app/notifications/
+          [ -f "ReminderReceiver.kt" ] && mv ReminderReceiver.kt app/src/main/java/com/rooznegar/app/notifications/
+          [ -f "BootReceiver.kt" ] && mv BootReceiver.kt app/src/main/java/com/rooznegar/app/notifications/
+          [ -f "Theme.kt" ] && mv Theme.kt app/src/main/java/com/rooznegar/app/ui/theme/
+          [ -f "TaskComponents.kt" ] && mv TaskComponents.kt app/src/main/java/com/rooznegar/app/ui/components/
+          [ -f "AddEditTaskDialog.kt" ] && mv AddEditTaskDialog.kt app/src/main/java/com/rooznegar/app/ui/components/
+          [ -f "SettingsDialog.kt" ] && mv SettingsDialog.kt app/src/main/java/com/rooznegar/app/ui/components/
+          [ -f "TodayScreen.kt" ] && mv TodayScreen.kt app/src/main/java/com/rooznegar/app/ui/screens/
+          [ -f "CalendarScreen.kt" ] && mv CalendarScreen.kt app/src/main/java/com/rooznegar/app/ui/screens/
+          [ -f "StatsScreen.kt" ] && mv StatsScreen.kt app/src/main/java/com/rooznegar/app/ui/screens/
+
       - name: Download Vazirmatn Persian Font
         run: |
-          mkdir -p app/src/main/res/font
           curl -fsSL https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/ttf/Vazirmatn-Regular.ttf -o app/src/main/res/font/vazirmatn_regular.ttf
           curl -fsSL https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/ttf/Vazirmatn-Medium.ttf -o app/src/main/res/font/vazirmatn_medium.ttf
           curl -fsSL https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/ttf/Vazirmatn-Bold.ttf -o app/src/main/res/font/vazirmatn_bold.ttf
