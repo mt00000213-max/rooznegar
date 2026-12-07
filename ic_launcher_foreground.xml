@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Minimal Calendar Frame -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,33h40c3.3,0 6,2.7 6,6v33c0,3.3 -2.7,6 -6,6H34c-3.3,0 -6,-2.7 -6,-6V39C28,35.7 30.7,33 34,33zM34,45v27h40V45H34z"/>
+    <!-- Top Calendar Tabs -->
+    <path
+        android:fillColor="#99F6E4"
+        android:pathData="M40,28h4v9h-4zM64,28h4v9h-4z"/>
+    <!-- Minimal Checkmark -->
+    <path
+        android:fillColor="#0F766E"
+        android:pathData="M48.5,64.8l-7.2,-7.2l2.8,-2.8l4.4,4.4l11.4,-11.4l2.8,2.8z"/>
+</vector>
