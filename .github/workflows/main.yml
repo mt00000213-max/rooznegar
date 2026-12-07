@@ -19,7 +19,6 @@ jobs:
           mkdir -p app/src/main/java/com/rooznegar/app/calendar app/src/main/java/com/rooznegar/app/model app/src/main/java/com/rooznegar/app/data
           mkdir -p app/src/main/java/com/rooznegar/app/notifications app/src/main/java/com/rooznegar/app/ui/theme
           mkdir -p app/src/main/java/com/rooznegar/app/ui/components app/src/main/java/com/rooznegar/app/ui/screens
-          [ -f "build.gradle (1).kts" ] && mv "build.gradle (1).kts" app/build.gradle.kts
           [ -f "proguard-rules.pro" ] && mv proguard-rules.pro app/
           [ -f "AndroidManifest.xml" ] && mv AndroidManifest.xml app/src/main/
           [ -f "strings.xml" ] && mv strings.xml app/src/main/res/values/
@@ -41,6 +40,59 @@ jobs:
           [ -f "TodayScreen.kt" ] && mv TodayScreen.kt app/src/main/java/com/rooznegar/app/ui/screens/
           [ -f "CalendarScreen.kt" ] && mv CalendarScreen.kt app/src/main/java/com/rooznegar/app/ui/screens/
           [ -f "StatsScreen.kt" ] && mv StatsScreen.kt app/src/main/java/com/rooznegar/app/ui/screens/
+
+          cat << 'EOF' > app/build.gradle.kts
+          plugins {
+              id("com.android.application")
+              id("org.jetbrains.kotlin.android")
+              id("org.jetbrains.kotlin.plugin.compose")
+          }
+
+          android {
+              namespace = "com.rooznegar.app"
+              compileSdk = 34
+
+              defaultConfig {
+                  applicationId = "com.rooznegar.app"
+                  minSdk = 24
+                  targetSdk = 34
+                  versionCode = 1
+                  versionName = "1.0"
+              }
+
+              buildTypes {
+                  release {
+                      isMinifyEnabled = false
+                      proguardFiles(
+                          getDefaultProguardFile("proguard-android-optimize.txt"),
+                          "proguard-rules.pro"
+                      )
+                  }
+              }
+              compileOptions {
+                  sourceCompatibility = JavaVersion.VERSION_17
+                  targetCompatibility = JavaVersion.VERSION_17
+              }
+              kotlinOptions {
+                  jvmTarget = "17"
+              }
+              buildFeatures {
+                  compose = true
+              }
+          }
+
+          dependencies {
+              implementation("androidx.core:core-ktx:1.13.1")
+              implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.6")
+              implementation("androidx.activity:activity-compose:1.9.2")
+              implementation(platform("androidx.compose:compose-bom:2024.09.03"))
+              implementation("androidx.compose.ui:ui")
+              implementation("androidx.compose.ui:ui-graphics")
+              implementation("androidx.compose.material3:material3")
+              implementation("androidx.compose.material:material-icons-extended")
+              implementation("androidx.navigation:navigation-compose:2.8.2")
+          }
+          EOF
 
       - name: Download Vazirmatn Persian Font
         run: |
